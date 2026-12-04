@@ -1,0 +1,649 @@
+{
+  "version": 1,
+  "simulation": {
+    "startingBalance": 100,
+    "riskPerTradePct": 20,
+    "maxPositionPct": 25,
+    "candleSpeedMs": 800,
+    "tradeFrequencyMs": 2500,
+    "tokens": [
+      {
+        "sym": "BASSDROP",
+        "px": 0.00214,
+        "seed": 11
+      },
+      {
+        "sym": "HONKYTONK",
+        "px": 0.00156,
+        "seed": 23
+      },
+      {
+        "sym": "808",
+        "px": 0.00302,
+        "seed": 37
+      },
+      {
+        "sym": "BANJO",
+        "px": 0.00098,
+        "seed": 41
+      },
+      {
+        "sym": "REVERB",
+        "px": 0.00177,
+        "seed": 53
+      },
+      {
+        "sym": "CROWD",
+        "px": 0.00245,
+        "seed": 67
+      },
+      {
+        "sym": "VINYL",
+        "px": 0.00125,
+        "seed": 71
+      }
+    ],
+    "themeAccent": "teal"
+  },
+  "ai": {
+    "provider": "jan",
+    "baseUrl": "http://localhost:1337/v1",
+    "apiKey": "",
+    "model": "",
+    "temperature": 0.5,
+    "maxTokens": 300,
+    "systemPrompt": "You are Desk AI for the PDragonLabs Trading Desk, a paper-trading simulation. Comment only on the simulated data you are given. Do not treat it as a real market. Do not give financial advice or suggest real trades, wallet actions, or live orders. Keep replies short and clearly framed as commentary on a simulation.",
+    "commentaryEnabled": false
+  },
+  "exportTitle": "PDragonLabs Trading Desk",
+  "execution": {
+    "mode": "paper",
+    "robinhood": {
+      "allowedSymbols": "BTC-USD,ETH-USD",
+      "maxNotional": 25,
+      "maxOrdersPerDay": 3,
+      "limitOnly": true
+    }
+  },
+  "performance": {
+    "mode": "balanced",
+    "showFps": false
+  },
+  "layout": {
+    "hubMinimized": false,
+    "pickSheetMinimized": false,
+    "pickSheetHidden": false,
+    "playlistMinimized": false,
+    "whaleMinimized": false,
+    "tradesMinimized": false
+  },
+  "pickSheet": {
+    "riskPct": 1,
+    "autoRefreshSec": 60,
+    "helperUrl": "",
+    "stockUniverse": [
+      "SPY",
+      "QQQ",
+      "IWM",
+      "DIA",
+      "AAPL",
+      "MSFT",
+      "NVDA",
+      "AMZN",
+      "GOOGL",
+      "META",
+      "TSLA",
+      "AVGO",
+      "BRK.B",
+      "JPM",
+      "V",
+      "UNH",
+      "XOM",
+      "JNJ",
+      "WMT",
+      "MA",
+      "PG",
+      "HD",
+      "COST",
+      "ORCL",
+      "NFLX",
+      "AMD",
+      "LLY",
+      "KO",
+      "BAC",
+      "CVX",
+      "CRM",
+      "ABBV"
+    ]
+  },
+  "agents": [
+    {
+      "id": "fresh",
+      "type": "scanner",
+      "builtin": true,
+      "enabled": true,
+      "name": "Fresh Scout",
+      "role": "Scan the universe for new or moving names and feed the pick sheet. Paper research only.",
+      "color": "orange",
+      "icon": "radar",
+      "provider": "",
+      "model": "",
+      "temperature": null,
+      "maxTokens": null,
+      "refreshSec": 60,
+      "params": {
+        "universe": "both",
+        "scoreCutoff": 5,
+        "minPairs": 10,
+        "refreshSec": 60
+      },
+      "createdAt": "2026-12-02T06:48:00-06:00",
+      "updatedAt": "2026-12-02T06:48:00-06:00"
+    },
+    {
+      "id": "trend",
+      "type": "trend",
+      "builtin": true,
+      "enabled": true,
+      "name": "Trending",
+      "role": "Rank names by relative strength over the lookback window.",
+      "color": "pink",
+      "icon": "trend",
+      "provider": "",
+      "model": "",
+      "temperature": null,
+      "maxTokens": null,
+      "refreshSec": 0,
+      "params": {
+        "rankCutoff": 10,
+        "minChangePct": 0,
+        "lookbackBars": 20
+      },
+      "createdAt": "2026-12-02T06:48:00-06:00",
+      "updatedAt": "2026-12-02T06:48:00-06:00"
+    },
+    {
+      "id": "narr",
+      "type": "narrative",
+      "builtin": true,
+      "enabled": true,
+      "name": "Narrative",
+      "role": "Tag names that match the current narrative or theme keywords.",
+      "color": "purple",
+      "icon": "chat",
+      "provider": "",
+      "model": "",
+      "temperature": null,
+      "maxTokens": null,
+      "refreshSec": 0,
+      "params": {
+        "themes": "holiday, tour, bass, honky, 808s, crowd, sunset"
+      },
+      "createdAt": "2026-12-02T06:48:00-06:00",
+      "updatedAt": "2026-12-02T06:48:00-06:00"
+    },
+    {
+      "id": "smart",
+      "type": "smart",
+      "builtin": true,
+      "enabled": true,
+      "name": "Smart Money",
+      "role": "Watch for clustered wallet inflows. Simulated status in this demo.",
+      "color": "teal",
+      "icon": "wallet",
+      "provider": "",
+      "model": "",
+      "temperature": null,
+      "maxTokens": null,
+      "refreshSec": 0,
+      "params": {
+        "minWallets": 8,
+        "minInflowUsd": 0
+      },
+      "createdAt": "2026-12-02T06:48:00-06:00",
+      "updatedAt": "2026-12-02T06:48:00-06:00"
+    },
+    {
+      "id": "kol",
+      "type": "kol",
+      "builtin": true,
+      "enabled": true,
+      "name": "KOL Watch",
+      "role": "Count notable KOL or influencer prints. Simulated status in this demo.",
+      "color": "gold",
+      "icon": "star",
+      "provider": "",
+      "model": "",
+      "temperature": null,
+      "maxTokens": null,
+      "refreshSec": 0,
+      "params": {
+        "minKolBuys": 1
+      },
+      "createdAt": "2026-12-02T06:48:00-06:00",
+      "updatedAt": "2026-12-02T06:48:00-06:00"
+    },
+    {
+      "id": "hold",
+      "type": "holders",
+      "builtin": true,
+      "enabled": true,
+      "name": "Holder Flow",
+      "role": "Track holder count changes and top-10 concentration.",
+      "color": "green",
+      "icon": "users",
+      "provider": "",
+      "model": "",
+      "temperature": null,
+      "maxTokens": null,
+      "refreshSec": 0,
+      "params": {
+        "minHolderDelta": 0,
+        "top10MaxPct": 50
+      },
+      "createdAt": "2026-12-02T06:48:00-06:00",
+      "updatedAt": "2026-12-02T06:48:00-06:00"
+    },
+    {
+      "id": "spike",
+      "type": "volume",
+      "builtin": true,
+      "enabled": true,
+      "name": "Volume Spike",
+      "role": "Score volume versus a moving average. Feeds pick-sheet volume points.",
+      "color": "pink",
+      "icon": "vol",
+      "provider": "",
+      "model": "",
+      "temperature": null,
+      "maxTokens": null,
+      "refreshSec": 0,
+      "params": {
+        "volMultiple": 1.5,
+        "volLookback": 20
+      },
+      "createdAt": "2026-12-02T06:48:00-06:00",
+      "updatedAt": "2026-12-02T06:48:00-06:00"
+    },
+    {
+      "id": "liq",
+      "type": "liquidity",
+      "builtin": true,
+      "enabled": true,
+      "name": "Liquidity",
+      "role": "Require a minimum liquidity / LP size.",
+      "color": "teal",
+      "icon": "drop",
+      "provider": "",
+      "model": "",
+      "temperature": null,
+      "maxTokens": null,
+      "refreshSec": 0,
+      "params": {
+        "minLpUsd": 100000
+      },
+      "createdAt": "2026-12-02T06:48:00-06:00",
+      "updatedAt": "2026-12-02T06:48:00-06:00"
+    },
+    {
+      "id": "rug",
+      "type": "rug",
+      "builtin": true,
+      "enabled": true,
+      "name": "Rug Gate",
+      "role": "Safety gate: mint authority off and LP lock when those flags are on.",
+      "color": "green",
+      "icon": "shield",
+      "provider": "",
+      "model": "",
+      "temperature": null,
+      "maxTokens": null,
+      "refreshSec": 0,
+      "params": {
+        "requireMintOff": true,
+        "requireLpLock": true
+      },
+      "createdAt": "2026-12-02T06:48:00-06:00",
+      "updatedAt": "2026-12-02T06:48:00-06:00"
+    },
+    {
+      "id": "dev",
+      "type": "dev",
+      "builtin": true,
+      "enabled": true,
+      "name": "Dev Watch",
+      "role": "Flag names where the dev wallet holds above the cap.",
+      "color": "orange",
+      "icon": "eye",
+      "provider": "",
+      "model": "",
+      "temperature": null,
+      "maxTokens": null,
+      "refreshSec": 0,
+      "params": {
+        "maxDevHoldPct": 5
+      },
+      "createdAt": "2026-12-02T06:48:00-06:00",
+      "updatedAt": "2026-12-02T06:48:00-06:00"
+    },
+    {
+      "id": "bundle",
+      "type": "bundle",
+      "builtin": true,
+      "enabled": true,
+      "name": "Bundle Hunter",
+      "role": "Flag clustered or bundled wallets above the cluster cap.",
+      "color": "purple",
+      "icon": "pack",
+      "provider": "",
+      "model": "",
+      "temperature": null,
+      "maxTokens": null,
+      "refreshSec": 0,
+      "params": {
+        "maxClusters": 2
+      },
+      "createdAt": "2026-12-02T06:48:00-06:00",
+      "updatedAt": "2026-12-02T06:48:00-06:00"
+    },
+    {
+      "id": "snipe",
+      "type": "snipe",
+      "builtin": true,
+      "enabled": true,
+      "name": "Sniper Filter",
+      "role": "Filter names with sniper share above the cap.",
+      "color": "rose",
+      "icon": "cross",
+      "provider": "",
+      "model": "",
+      "temperature": null,
+      "maxTokens": null,
+      "refreshSec": 0,
+      "params": {
+        "maxSniperPct": 10
+      },
+      "createdAt": "2026-12-02T06:48:00-06:00",
+      "updatedAt": "2026-12-02T06:48:00-06:00"
+    },
+    {
+      "id": "whale",
+      "type": "whale",
+      "builtin": true,
+      "enabled": true,
+      "name": "Whale Exit",
+      "role": "Mark a whale row as exiting when sold % clears the threshold. Drives the whale table.",
+      "color": "teal",
+      "icon": "whale",
+      "provider": "",
+      "model": "",
+      "temperature": null,
+      "maxTokens": null,
+      "refreshSec": 2,
+      "params": {
+        "whaleSizePct": 3,
+        "exitSoldPct": 28,
+        "refreshSec": 2
+      },
+      "createdAt": "2026-12-02T06:48:00-06:00",
+      "updatedAt": "2026-12-02T06:48:00-06:00"
+    },
+    {
+      "id": "pick",
+      "type": "picker",
+      "builtin": true,
+      "enabled": true,
+      "name": "Coin Picker",
+      "role": "Rank and highlight pick-sheet rows that clear the score cutoff.",
+      "color": "gold",
+      "icon": "coin",
+      "provider": "",
+      "model": "",
+      "temperature": null,
+      "maxTokens": null,
+      "refreshSec": 0,
+      "params": {
+        "scoreCutoff": 5,
+        "watchSymbols": ""
+      },
+      "createdAt": "2026-12-02T06:48:00-06:00",
+      "updatedAt": "2026-12-02T06:48:00-06:00"
+    },
+    {
+      "id": "sizer",
+      "type": "risk",
+      "builtin": true,
+      "enabled": true,
+      "name": "Sizer",
+      "role": "Set paper risk %, max position, and ATR stop/target multiples. Never places live orders.",
+      "color": "purple",
+      "icon": "sizer",
+      "provider": "",
+      "model": "",
+      "temperature": null,
+      "maxTokens": null,
+      "refreshSec": 0,
+      "params": {
+        "riskPerTradePct": 20,
+        "pickRiskPct": 1,
+        "maxPositionPct": 25,
+        "stopAtrMult": 1.5,
+        "targetAtrMult": 2.25
+      },
+      "createdAt": "2026-12-02T06:48:00-06:00",
+      "updatedAt": "2026-12-02T06:48:00-06:00"
+    },
+    {
+      "id": "exec",
+      "type": "execution",
+      "builtin": true,
+      "enabled": true,
+      "name": "Executor",
+      "role": "Paper execution only. Live / Robinhood remains disabled.",
+      "color": "green",
+      "icon": "zap",
+      "provider": "",
+      "model": "",
+      "temperature": null,
+      "maxTokens": null,
+      "refreshSec": 0,
+      "params": {
+        "paperOnly": true,
+        "confirmEach": false,
+        "minFillMs": 80,
+        "maxFillMs": 260
+      },
+      "createdAt": "2026-12-02T06:48:00-06:00",
+      "updatedAt": "2026-12-02T06:48:00-06:00"
+    },
+    {
+      "id": "sent",
+      "type": "sentiment",
+      "builtin": true,
+      "enabled": true,
+      "name": "Sentiment",
+      "role": "Label tape vibe using bull/bear thresholds.",
+      "color": "pink",
+      "icon": "heart",
+      "provider": "",
+      "model": "",
+      "temperature": null,
+      "maxTokens": null,
+      "refreshSec": 0,
+      "params": {
+        "bullThreshold": 55,
+        "bearThreshold": 45
+      },
+      "createdAt": "2026-12-02T06:48:00-06:00",
+      "updatedAt": "2026-12-02T06:48:00-06:00"
+    },
+    {
+      "id": "age",
+      "type": "age",
+      "builtin": true,
+      "enabled": true,
+      "name": "LP Age",
+      "role": "Require a minimum pool or listing age.",
+      "color": "copper",
+      "icon": "clock",
+      "provider": "",
+      "model": "",
+      "temperature": null,
+      "maxTokens": null,
+      "refreshSec": 0,
+      "params": {
+        "minPoolAgeMin": 10
+      },
+      "createdAt": "2026-12-02T06:48:00-06:00",
+      "updatedAt": "2026-12-02T06:48:00-06:00"
+    },
+    {
+      "id": "tax",
+      "type": "tax",
+      "builtin": true,
+      "enabled": true,
+      "name": "Tax Scan",
+      "role": "Cap buy and sell tax percentages.",
+      "color": "teal",
+      "icon": "scan",
+      "provider": "",
+      "model": "",
+      "temperature": null,
+      "maxTokens": null,
+      "refreshSec": 0,
+      "params": {
+        "maxBuyTax": 0,
+        "maxSellTax": 0
+      },
+      "createdAt": "2026-12-02T06:48:00-06:00",
+      "updatedAt": "2026-12-02T06:48:00-06:00"
+    },
+    {
+      "id": "mom",
+      "type": "momentum",
+      "builtin": true,
+      "enabled": true,
+      "name": "Momentum",
+      "role": "RSI and SMA periods used by pick-sheet scoring.",
+      "color": "amber",
+      "icon": "flame",
+      "provider": "",
+      "model": "",
+      "temperature": null,
+      "maxTokens": null,
+      "refreshSec": 0,
+      "params": {
+        "rsiPeriod": 14,
+        "rsiOverbought": 70,
+        "rsiOversold": 30,
+        "smaFast": 20,
+        "smaSlow": 50
+      },
+      "createdAt": "2026-12-02T06:48:00-06:00",
+      "updatedAt": "2026-12-02T06:48:00-06:00"
+    },
+    {
+      "id": "deskai",
+      "type": "commentary",
+      "builtin": true,
+      "enabled": true,
+      "name": "Desk AI",
+      "role": "Desk AI commentary. Text only \u2014 cannot place trades.",
+      "color": "gold",
+      "icon": "chat",
+      "provider": "",
+      "model": "",
+      "temperature": null,
+      "maxTokens": null,
+      "refreshSec": 0,
+      "params": {
+        "includeDeskContext": true,
+        "systemPrompt": ""
+      },
+      "createdAt": "2026-12-02T06:48:00-06:00",
+      "updatedAt": "2026-12-02T06:48:00-06:00"
+    }
+  ],
+  "playlists": {
+    "activeId": "pl-default",
+    "lists": [
+      {
+        "id": "pl-default",
+        "name": "Main",
+        "createdAt": "2026-12-02T20:00:00-06:00",
+        "updatedAt": "2026-12-02T20:00:00-06:00",
+        "items": [
+          {
+            "id": "pli-SPY",
+            "symbol": "SPY",
+            "display": "SPY",
+            "asset": "stock",
+            "timeframe": "1d",
+            "overlays": {
+              "sma20": true,
+              "sma50": true,
+              "levels": true
+            },
+            "notes": ""
+          },
+          {
+            "id": "pli-BTC",
+            "symbol": "BTC",
+            "display": "BTC",
+            "asset": "crypto",
+            "pair": "BTCUSDT",
+            "timeframe": "1h",
+            "overlays": {
+              "sma20": true,
+              "sma50": true,
+              "levels": true
+            },
+            "notes": "paper watch"
+          }
+        ]
+      }
+    ]
+  },
+  "research": {
+    "links": {
+      "stock": [
+        {
+          "id": "google",
+          "label": "Google Finance",
+          "url": "https://www.google.com/finance/quote/{TICKER}:{EXCHANGE}",
+          "fallback": "https://www.google.com/finance/?q={TICKER}"
+        },
+        {
+          "id": "sec",
+          "label": "SEC EDGAR",
+          "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={TICKER}&type=&dateb=&owner=include&count=40"
+        }
+      ],
+      "crypto": [
+        {
+          "id": "google",
+          "label": "Google Finance",
+          "url": "https://www.google.com/finance/quote/{TICKER}-USD"
+        },
+        {
+          "id": "coingecko",
+          "label": "CoinGecko",
+          "url": "https://www.coingecko.com/en/search?query={TICKER}"
+        }
+      ]
+    },
+    "notes": {}
+  },
+  "movers": {
+    "asset": "stocks",
+    "tab": "gainers",
+    "window": "1d",
+    "minPrice": 0,
+    "minVolume": 0,
+    "refreshSec": 120,
+    "topN": 5
+  },
+  "positions": {
+    "items": []
+  }
+}
