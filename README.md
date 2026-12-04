@@ -1,5 +1,6 @@
 # PDTrading
 use at your own discretion, for amusement only
+PAPER simulation — not real trading, not financial advice
 
 
 
