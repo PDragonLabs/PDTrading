@@ -1,5 +1,5 @@
 # PDTrading
-use at your own descretion 
+use at your own discretion, for amusement only
 
 
 
